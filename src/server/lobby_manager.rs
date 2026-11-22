@@ -109,12 +109,14 @@ impl LobbyMember {
 				np_id: self.npid.clone(),
 				online_name: self.online_name.clone(),
 				avatar_url: self.avatar_url.clone(),
+				platform_type: 0,
 			}
 		} else {
 			UserInfo {
 				np_id: self.npid.clone(),
 				online_name: String::new(),
 				avatar_url: String::new(),
+				platform_type: 0,
 			}
 		};
 

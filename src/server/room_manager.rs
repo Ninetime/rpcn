@@ -276,6 +276,7 @@ struct RoomUser {
 	npid: String,
 	online_name: String,
 	avatar_url: String,
+	platform_type: u32,
 	join_date: u64,
 	flag_attr: u32,
 
@@ -316,6 +317,7 @@ impl RoomUser {
 			npid: String::new(),
 			online_name: String::new(),
 			avatar_url: String::new(),
+			platform_type: 0,
 			join_date: Client::get_psn_timestamp(),
 			flag_attr: 0,
 
@@ -361,6 +363,7 @@ impl RoomUser {
 			npid: String::new(),
 			online_name: String::new(),
 			avatar_url: String::new(),
+			platform_type: 0,
 			join_date: Client::get_psn_timestamp(),
 			flag_attr: 0,
 
@@ -378,6 +381,7 @@ impl RoomUser {
 			np_id: self.npid.clone(),
 			online_name: self.online_name.clone(),
 			avatar_url: self.avatar_url.clone(),
+			platform_type: self.platform_type,
 		});
 
 		let bin_attr = vec![self.member_attr.to_protobuf()];
@@ -405,6 +409,7 @@ impl RoomUser {
 			np_id: self.npid.clone(),
 			online_name: self.online_name.clone(),
 			avatar_url: self.avatar_url.clone(),
+			platform_type: self.platform_type,
 		});
 
 		let join_date = self.join_date;
@@ -606,6 +611,7 @@ impl Room {
 				np_id: owner_user.npid.clone(),
 				online_name: String::new(),
 				avatar_url: String::new(),
+				platform_type: owner_user.platform_type,
 			};
 
 			if (search_option & 0x2) != 0 {
@@ -1068,6 +1074,7 @@ impl RoomManager {
 		room_user.npid = cinfo.npid.clone();
 		room_user.online_name = cinfo.online_name.clone();
 		room_user.avatar_url = cinfo.avatar_url.clone();
+		room_user.platform_type = cinfo.platform_type;
 		room_user.member_id = member_id;
 		room_user.flag_attr = SCE_NP_MATCHING2_ROOMMEMBER_FLAG_ATTR_OWNER;
 
@@ -1173,6 +1180,7 @@ impl RoomManager {
 		room_user.npid = cinfo.npid.clone();
 		room_user.online_name = cinfo.online_name.clone();
 		room_user.avatar_url = cinfo.avatar_url.clone();
+		room_user.platform_type = cinfo.platform_type;
 		room_user.member_id = member_id;
 		room_user.group_id = group_id;
 

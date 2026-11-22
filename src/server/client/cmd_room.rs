@@ -349,6 +349,7 @@ impl Client {
 				np_id: npid.unwrap_or_default(),
 				online_name: online_name.unwrap_or_default(),
 				avatar_url: avatar_url.unwrap_or_default(),
+				platform_type: if (option & 0x01) != 0 { self.client_info.platform_type } else { 0 },
 			};
 
 			let resp = RoomMessageInfo {

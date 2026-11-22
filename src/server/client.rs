@@ -66,7 +66,11 @@ pub struct ClientInfo {
 	pub admin: bool,
 	pub stat_agent: bool,
 	pub banned: bool,
+	pub platform_type: u32,
 }
+
+pub const SCE_NP_PLATFORM_TYPE_PS3: u32 = 1;
+pub const SCE_NP_PLATFORM_TYPE_VITA: u32 = 2;
 
 #[derive(Clone)]
 pub struct ClientSharedSignalingInfo {
@@ -435,6 +439,7 @@ impl Client {
 			admin: false,
 			stat_agent: false,
 			banned: false,
+			platform_type: SCE_NP_PLATFORM_TYPE_PS3,
 		};
 
 		let (channel_sender, mut channel_receiver) = mpsc::channel::<Vec<u8>>(32);

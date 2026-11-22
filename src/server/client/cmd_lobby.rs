@@ -19,6 +19,7 @@ impl Client {
 			np_id: if (option & 0x01) != 0 { self.client_info.npid.clone() } else { String::new() },
 			online_name: if (option & 0x02) != 0 { self.client_info.online_name.clone() } else { String::new() },
 			avatar_url: if (option & 0x04) != 0 { self.client_info.avatar_url.clone() } else { String::new() },
+			platform_type: if (option & 0x01) != 0 { self.client_info.platform_type } else { 0 },
 		}
 	}
 

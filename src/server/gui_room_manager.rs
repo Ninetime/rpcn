@@ -93,6 +93,7 @@ impl GuiRoomMember {
 			np_id: self.npid.clone(),
 			online_name: self.online_name.clone(),
 			avatar_url: self.avatar_url.clone(),
+			platform_type: 0,
 		};
 
 		GuiUserInfo {

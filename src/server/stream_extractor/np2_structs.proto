@@ -68,6 +68,9 @@ message UserInfo {
   string npId = 1;
   string onlineName = 2;
   string avatarUrl = 3;
+  // SceNpPlatformType of the user's console (1 = PS3, 2 = PS Vita), 0 if unknown.
+  // Games read it from the SceNpId (sceNpUtilGetPlatformType), e.g. SFxT picks how to measure a room host's connection with it.
+  uint32 platformType = 4;
 }
 
 message RoomMemberDataInternal {

@@ -64,6 +64,9 @@ impl StreamExtractor {
 
 		res_s
 	}
+	pub fn has_more(&self) -> bool {
+		self.i.get() < self.vec.len()
+	}
 	pub fn get_rawdata(&self) -> Vec<u8> {
 		let mut res_vec = Vec::new();
 

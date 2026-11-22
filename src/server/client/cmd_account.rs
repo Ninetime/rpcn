@@ -72,6 +72,8 @@ impl Client {
 		let login = data.get_string(false);
 		let password = data.get_string(false);
 		let token = data.get_string(true);
+		// Optional: console the client emulates ("ps3" or "psp2"), older clients (RPCS3) don't send it
+		let platform = if data.has_more() { data.get_string(true) } else { String::new() };
 		let friend_userids: HashMap<i64, String>;
 
 		if data.error() {
@@ -122,6 +124,10 @@ impl Client {
 					self.client_info.admin = user_data.admin;
 					self.client_info.stat_agent = user_data.stat_agent;
 					self.client_info.banned = user_data.banned;
+					self.client_info.platform_type = match platform.as_str() {
+						"psp2" => SCE_NP_PLATFORM_TYPE_VITA,
+						_ => SCE_NP_PLATFORM_TYPE_PS3,
+					};
 					reply.extend(user_data.online_name.as_bytes());
 					reply.push(0);
 					reply.extend(user_data.avatar_url.as_bytes());
